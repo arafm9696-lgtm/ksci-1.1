@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASDIDUL AI - Live</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+body { background:#0a0a0a; color:white; height:100vh; display:flex; flex-direction:column; }
+header { background:#e50914; padding:15px; text-align:center; font-size:22px; font-weight:900; letter-spacing:1px; box-shadow:0 4px 20px rgba(229,9,20,.5); }
+header span { font-size:12px; display:block; font-weight:400; opacity:.9; margin-top:2px; }
+#chat { flex:1; overflow-y:auto; padding:15px; display:flex; flex-direction:column; gap:12px; }
+.msg { max-width:85%; padding:12px 15px; border-radius:18px; line-height:1.5; font-size:15px; white-space:pre-wrap; }
+.user { align-self:flex-end; background:#e50914; border-bottom-right-radius:4px; }
+.ai { align-self:flex-start; background:#1f1f1f; border:1px solid #333; border-bottom-left-radius:4px; }
+.ai b { color:#ff3b30; }
+#inputArea { display:flex; padding:12px; gap:10px; background:#111; border-top:1px solid #333; }
+input { flex:1; padding:13px; border-radius:25px; border:1px solid #333; background:#222; color:white; outline:none; font-size:15px; }
+button { background:#e50914; color:white; border:none; padding:0 22px; border-radius:25px; font-weight:700; font-size:15px; cursor:pointer; }
+#status { text-align:center; font-size:12px; padding:5px; color:#0f0; background:#111; }
+</style>
+</head>
+<body>
+<header>TASDIDUL AI <span>🔴 LIVE - Powered by Render Server</span></header>
+<div id="status">● CONNECTED TO LIVE SERVER</div>
+<div id="chat">
+<div class="msg ai"><b>TASDIDUL AI:</b> Assalamu Alaikum! Ami Tasdidul AI. Amake jekono kichu jiggesh koro.</div>
+</div>
+<div id="inputArea">
+<input id="inp" placeholder="Likho ekhane..." onkeypress="if(event.key==='Enter') send()">
+<button onclick="send()">SEND ➤</button>
+</div>
+<script>
+const API = "https://ksci-1-1.onrender.com";
+const KEY = "TASDIDUL-RED-2026-SECRET";
+async function send(){
+  let inp = document.getElementById('inp');
+  let q = inp.value.trim();
+  if(!q) return;
+  let chat = document.getElementById('chat');
+  chat.innerHTML += `<div class="msg user">${q}</div>`;
+  inp.value = "";
+  chat.scrollTop = chat.scrollHeight;
+  let loadingId = "load"+Date.now();
+  chat.innerHTML += `<div class="msg ai" id="${loadingId}"><b>TASDIDUL AI:</b> Likhtesi...</div>`;
+  chat.scrollTop = chat.scrollHeight;
+  try{
+    let res = await fetch(`${API}/chat?key=${KEY}&q=${encodeURIComponent(q)}`);
+    let data = await res.json();
+    document.getElementById(loadingId).innerHTML = `<b>TASDIDUL AI:</b> ${data.tasdidul_ai || data.response || data.reply || JSON.stringify(data)}`;
+  }catch(e){
+    document.getElementById(loadingId).innerHTML = `<b>TASDIDUL AI:</b> Server off ase bhai! (${e.message})`;
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
