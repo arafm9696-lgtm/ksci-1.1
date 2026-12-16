@@ -28,7 +28,7 @@ def chat():
     try:
         out = subprocess.run(
             ["./run", "stories15M.bin", "-i", q, "-n", "200", "-t", "0.8"],
-            cwd="/data/data/com.termux/files/home/llama",
+            cwd=".",
             capture_output=True, text=True, timeout=60
         )
         text = out.stdout + out.stderr
